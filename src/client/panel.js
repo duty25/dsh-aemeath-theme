@@ -63,7 +63,20 @@ html[style*="color-scheme: light"] .ae-panel .ae-sec{background:rgba(255,255,255
 .ae-panel .ae-credit{font-size:11px;color:var(--dsw-alias-label-tertiary,#a8a5bc);line-height:1.5}
 #aemeath-sheet{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,3,12,.55)}
 #aemeath-sheet .ae-sheet-card{--ae-x:1;width:min(560px,100vw);max-height:min(86dvh,860px);overflow:auto;overscroll-behavior:contain;padding:12px 14px calc(16px + env(safe-area-inset-bottom));background:rgba(17,19,38,.97);border:2px solid var(--ae-pink,#ff69b7);border-bottom:0;box-shadow:0 -6px 30px rgba(var(--ae-pink-rgb,255,105,183),.25)}
-html[style*="color-scheme: light"] #aemeath-sheet .ae-sheet-card{background:rgba(255,248,252,.98)}
+html[style*="color-scheme: light"] #aemeath-sheet .ae-sheet-card{background:rgba(255,250,254,.98);box-shadow:0 20px 56px rgba(102,48,118,.26)}
+html[style*="color-scheme: light"] #aemeath-sheet .ae-sheet-top,
+html[style*="color-scheme: light"] #aemeath-sheet .ae-sheet-top :is(h2,h3,span,b,button,svg){color:#b62872 !important}
+html[style*="color-scheme: light"] .ae-panel .ae-hero{background:linear-gradient(135deg,rgba(var(--ae-pink-rgb,255,105,183),.15),rgba(var(--ae-violet-rgb,142,114,255),.10),rgba(255,255,255,.9));box-shadow:0 6px 18px -6px rgba(126,56,120,.2)}
+html[style*="color-scheme: light"] .ae-panel .ae-hero h3{color:#b62872}
+html[style*="color-scheme: light"] .ae-panel .ae-hero p,
+html[style*="color-scheme: light"] .ae-panel .ae-row small{color:#6d5684}
+html[style*="color-scheme: light"] .ae-panel .ae-sec{background:rgba(255,255,255,.84);border-color:rgba(var(--ae-pink-rgb,255,105,183),.26)}
+html[style*="color-scheme: light"] .ae-panel .ae-swatch,
+html[style*="color-scheme: light"] .ae-panel .ae-item{background:rgba(255,255,255,.86);border-color:rgba(168,104,178,.24);color:#2d1942}
+html[style*="color-scheme: light"] .ae-panel .ae-swatch[aria-checked="true"]{background:rgba(var(--ae-pink-rgb,255,105,183),.14);border-color:#e24596;box-shadow:0 4px 12px -4px rgba(226,69,150,.3)}
+html[style*="color-scheme: light"] .ae-panel .ae-seg button[aria-pressed="true"]{color:#fff}
+html[style*="color-scheme: light"] .ae-panel button.ae-sw.ae-sw{background:rgba(166,112,176,.22)}
+html[style*="color-scheme: light"] .ae-panel button.ae-sw.ae-sw::after{background:#fff}
 #aemeath-sheet .ae-sheet-top{position:sticky;top:-12px;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:-12px -14px 8px;padding:10px 14px;background:inherit;border-bottom:2px dashed rgba(var(--ae-pink-rgb,255,105,183),.4);font:20px var(--ae-font-px,monospace);color:var(--ae-pink-soft,#ffb3da)}
 #aemeath-sheet .ae-sheet-top button{width:40px;height:40px;border:2px solid var(--ae-pink,#ff69b7);background:transparent;color:var(--ae-pink-soft,#ffb3da);display:flex;align-items:center;justify-content:center;cursor:pointer}
 @media (min-width:760px){#aemeath-sheet{align-items:center}#aemeath-sheet .ae-sheet-card{border-bottom:2px solid #ff69b7}}
@@ -159,7 +172,7 @@ function mountPanel(host, ctx) {
     root.append(sec('sparkle', '外观',
       sw('skin', '爱弥斯配色', '粉紫夜色 + 青色星芒，覆盖全局配色'),
       sw('pixelCorners', '像素按键', '发送 / 新会话 / 添加 等改成像素九宫格按键'),
-      seg('明暗', [['dark', '深色'], ['light', '浅色'], ['system', '跟随']], pref, (v) => { try { theme?.setTheme(v); } catch (e) { console.warn(e); } render(); }),
+      seg('明暗', [['dark', '深色'], ['light', '浅色'], ['system', '跟随']], pref, (v) => { try { theme?.setTheme(v); } catch (e) { console.warn(e); } render(); }, '推荐深色模式：本主题展示的星辉夜空与霓虹玻璃样式以深色模式为主（浅色为晨曦樱辉适配）'),
       seg('字号', [[14, '小'], [15, '中'], [16, '大'], [17, '特大']], fs, (v) => { try { theme?.setFontSize(v); } catch (e) { console.warn(e); } render(); }),
       range('glass', '面板不透明度', 0.3, 0.95, 0.05, (v) => `${Math.round(v * 100)}%`)));
 
@@ -187,17 +200,18 @@ function mountPanel(host, ctx) {
       catch (e) { alert(e.message || String(e)); }
     });
     root.append(sec('image', '背景',
-      seg('背景图', [['night', '星夜'], ['night-dim', '暗夜'], ['custom', '自定义'], ['none', '无']], p.background, (v) => {
+      seg('背景', [['starlight', '星辉'], ['night', '像素'], ...(p.background === 'night-dim' ? [['night-dim', '暗夜']] : []), ['custom', '自定义'], ['none', '无']], p.background, (v) => {
         if (v === 'custom' && !store.getCustomBg()) { bgFile.click(); return; }
         store.set({ background: v });
       }),
+      p.background === 'starlight' ? seg('背景动效', [['static', '静止'], ['soft', '柔和'], ['full', '完整']], p.bgMotion || 'soft', (v) => store.set({ bgMotion: v })) : null,
       range('bgDim', '背景暗化', 0, 0.85, 0.05, (v) => `${Math.round(v * 100)}%`),
-      range('bgBlur', '背景模糊', 0, 16, 1, (v) => `${v}px`),
-      sw('stars', '闪烁星星'),
-      sw('scanlines', '扫描线', 'CRT 复古扫描线'),
+      p.background === 'starlight' ? null : range('bgBlur', '背景模糊', 0, 16, 1, (v) => `${v}px`),
+      sw('stars', '闪烁星星', p.background === 'starlight' ? '星点与偶尔划过的流星' : undefined),
+      sw('scanlines', '扫描线', p.background === 'starlight' ? '全息细纹，只留在屏幕上下边缘' : 'CRT 复古扫描线'),
       h('div', { class: 'ae-btns' },
         h('button', { type: 'button', class: 'ae-btn', onclick: () => bgFile.click(), html: `${ico('image')}<span>上传背景</span>` }),
-        store.getCustomBg() ? h('button', { type: 'button', class: 'ae-btn', onclick: () => { store.setCustomBg(''); if (store.get().background === 'custom') store.set({ background: 'night' }); }, html: `${ico('close')}<span>删除自定义</span>` }) : null,
+        store.getCustomBg() ? h('button', { type: 'button', class: 'ae-btn', onclick: () => { store.setCustomBg(''); if (store.get().background === 'custom') store.set({ background: 'starlight' }); }, html: `${ico('close')}<span>删除自定义</span>` }) : null,
         bgFile)));
 
     root.append(sec('pet', '像素爱弥斯',

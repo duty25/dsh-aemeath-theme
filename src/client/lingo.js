@@ -90,10 +90,10 @@ const JOBS = {
 };
 // Subagent-count chip in the session header (dsh-client-ui-subagent).
 const SUBAGENTS = {
-  'count.total.one': '{count} 个声骸',
-  'count.total.other': '{count} 个声骸',
-  'count.running.one': '{count} 个声骸，正在共鸣',
-  'count.running.other': '{count} 个声骸，正在共鸣',
+  'count.total.one': '{count} 位共鸣者',
+  'count.total.other': '{count} 位共鸣者',
+  'count.running.one': '{count} 位共鸣者，正在共鸣',
+  'count.running.other': '{count} 位共鸣者，正在共鸣',
 };
 // "深度求索中，用时 N 秒" row above the composer.
 Object.assign(CHAT, {
@@ -110,8 +110,8 @@ Object.assign(CHAT, {
   'message.turnProcess.thoughtForAWhile': '已调谐频率',
   'message.turnProcess.toolCalls.one': '{count} 次共鸣技能',
   'message.turnProcess.toolCalls.other': '{count} 次共鸣技能',
-  'message.turnProcess.subagents.one': '{count} 个声骸',
-  'message.turnProcess.subagents.other': '{count} 个声骸',
+  'message.turnProcess.subagents.one': '{count} 位共鸣者',
+  'message.turnProcess.subagents.other': '{count} 位共鸣者',
 });
 
 /** Tables to overlay for the current prefs: ns -> {key: value}. */
@@ -175,3 +175,4 @@ function install(ctx) {
 }
 
 module.exports = { install, CHAT, CONVERSATION, PRESETS, JOBS, SUBAGENTS };
+

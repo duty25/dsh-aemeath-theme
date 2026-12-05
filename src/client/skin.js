@@ -10,6 +10,7 @@ const extra = require('./skin-extra.js');
 const chrome = require('./chrome.js');
 const sidebar = require('./sidebar-css.js');
 const hero = require('./hero-css.js');
+const starlight = require('./bg-star.js');
 const { asset } = require("./assets.js");
 
 const A = (name) => `url("${asset(name)}")`;
@@ -39,7 +40,7 @@ ${S} ::-webkit-scrollbar-thumb{background:rgba(var(--ae-pink-rgb),.45);border-ra
 ${S} :focus-visible{outline-color:var(--ae-pink) !important}
 
 /* ---------- background layer ---------- */
-#aemeath-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0d091b}
+#aemeath-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;isolation:isolate;background:#0d091b}
 #aemeath-bg[hidden]{display:none}
 #aemeath-bg .ae-bg-img{position:absolute;inset:calc(var(--ae-bg-blur,0px) * -2);background-image:var(--ae-bg-url);background-size:cover;background-position:center 70%;image-rendering:pixelated;filter:blur(var(--ae-bg-blur,0px)) saturate(1.05)}
 #aemeath-bg .ae-bg-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ae-plum-rgb),calc(var(--ae-bg-dim) + .12)) 0%,rgba(var(--ae-plum-rgb),var(--ae-bg-dim)) 38%,rgba(var(--ae-plum-rgb),calc(var(--ae-bg-dim) + .18)) 100%)}
@@ -215,7 +216,7 @@ function install(ctx) {
   const style = document.createElement('style');
   style.dataset.plugin = 'dsh-aemeath-theme';
   style.dataset.pluginCss = 'dsh-aemeath-theme/skin.css';
-  style.textContent = buildCss() + extra.buildCss(A) + chrome.buildCss() + sidebar.buildSidebarCss() + hero.buildHeroCss();
+  style.textContent = buildCss() + extra.buildCss(A) + chrome.buildCss() + sidebar.buildSidebarCss() + hero.buildHeroCss() + starlight.buildCss();
   document.head.appendChild(style);
 
   const bg = document.createElement('div');
@@ -223,6 +224,7 @@ function install(ctx) {
   bg.innerHTML = '<div class="ae-bg-img"></div><div class="ae-bg-veil"></div><div class="ae-bg-stars"></div><div class="ae-bg-scan"></div>';
   document.body.prepend(bg);
   makeStars(bg.querySelector('.ae-bg-stars'));
+  const sky = starlight.mount(bg);
 
   const theme = ctx.get('theme');
   let disposeTokens = null;
@@ -251,12 +253,13 @@ function install(ctx) {
     bg.hidden = !show;
     let url = '';
     if (p.background === 'custom') url = store.getCustomBg();
-    if (!url && show) url = asset(BG_FILES[p.background] || BG_FILES.night);
+    if (!url && show && p.background !== 'starlight') url = asset(BG_FILES[p.background] || BG_FILES.night);
     bg.style.setProperty('--ae-bg-url', url ? `url("${url}")` : 'none');
     bg.style.setProperty('--ae-bg-dim', String(Math.max(0, Math.min(0.9, Number(p.bgDim) || 0))));
     bg.style.setProperty('--ae-bg-blur', `${Math.max(0, Math.min(20, Number(p.bgBlur) || 0))}px`);
     bg.querySelector('.ae-bg-scan').hidden = !p.scanlines;
-    bg.querySelector('.ae-bg-stars').hidden = !p.stars;
+    bg.querySelector('.ae-bg-stars').hidden = !p.stars || p.background === 'starlight';
+    sky.update(p);
     // tokens
     if (theme && typeof theme.overrideTokens === 'function') {
       if (p.skin) {
@@ -272,12 +275,59 @@ function install(ctx) {
     }
   }
 
+  // Defensive paint-recovery nudge for mobile Chromium GPU tile eviction on resume or pager switch.
+  let paintRaf = 0;
+  let paintClearT = 0;
+  const clearNudge = (targets) => {
+    for (const el of targets) {
+      if (el.isConnected && el.style.opacity === '0.999') el.style.opacity = '';
+    }
+  };
+  const nudgeSidebarPaint = () => {
+    if (document.hidden || paintRaf) return;
+    paintRaf = requestAnimationFrame(() => {
+      paintRaf = 0;
+      const targets = [...document.querySelectorAll('[class*="hHd-Xa_footArea"], [class*="hHd-Xa_panelList"]')];
+      if (!targets.length) return;
+      for (const el of targets) el.style.opacity = '0.999';
+      clearTimeout(paintClearT);
+      requestAnimationFrame(() => clearNudge(targets));
+      paintClearT = setTimeout(() => clearNudge(targets), 220);
+    });
+  };
+  const onVisChange = () => { if (!document.hidden) nudgeSidebarPaint(); };
+  const onPageShow = () => { if (!document.hidden) nudgeSidebarPaint(); };
+  document.addEventListener('visibilitychange', onVisChange);
+  window.addEventListener('pageshow', onPageShow);
+  let frameMo = null;
+  let observedFrame = null;
+  const bindFrameObserver = () => {
+    const frame = document.querySelector('[data-mobile-nav="frame"]');
+    if (!frame || frame === observedFrame) return;
+    if (frameMo) frameMo.disconnect();
+    observedFrame = frame;
+    frameMo = new MutationObserver(() => {
+      if (frame.getAttribute('data-dshm-page') === 'sidebar') nudgeSidebarPaint();
+    });
+    frameMo.observe(frame, { attributes: true, attributeFilter: ['data-dshm-page'] });
+  };
+  const bodyMo = new MutationObserver(bindFrameObserver);
+  bodyMo.observe(document.body, { childList: true, subtree: true });
+  bindFrameObserver();
+
   apply(store.get());
   const off = store.subscribe(apply);
   return () => {
+    if (paintRaf) cancelAnimationFrame(paintRaf);
+    clearTimeout(paintClearT);
+    document.removeEventListener('visibilitychange', onVisChange);
+    window.removeEventListener('pageshow', onPageShow);
+    if (frameMo) frameMo.disconnect();
+    bodyMo.disconnect();
     off();
     if (disposeTokens) disposeTokens();
     style.remove();
+    sky.dispose();
     bg.remove();
     for (const a of ['data-aemeath', 'data-ae-skin', 'data-ae-corners', 'data-ae-capsule', 'data-ae-clamp', 'data-ae-pixel-icons', 'data-ae-compact-sb', 'data-ae-brand', 'data-ae-hide-bell', 'data-ae-palette', 'data-ae-font', 'data-ae-header-style', 'data-ae-sb']) root.removeAttribute(a);
     for (const k of Object.keys(cssVars('aemeath'))) root.style.removeProperty(k);

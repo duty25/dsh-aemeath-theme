@@ -861,10 +861,44 @@ html[data-aemeath][data-ae-hide-bell] #dsh-notify-bell{display:none !important}
 html[data-ae-opening] [role="menu"],html[data-ae-opening] :not(body):has(> [role="menu"]),
 html[data-ae-opening] [class*="VOzbGW_overlay"]{visibility:hidden !important;animation:none !important;transition:none !important}
 /* never let the page itself scroll (no "negative one screen" below the app) */
-@media (max-width:1023px){html[data-aemeath],html[data-aemeath] body{height:100%;overflow:hidden !important;overscroll-behavior:none !important}}
+@media (max-width:1023px){
+  html[data-aemeath],html[data-aemeath] body{height:100%;overflow:hidden !important;overscroll-behavior:none !important}
+  /* Prevent Android Chrome GPU tile eviction (which causes blank sidebar/footer buttons) by avoiding per-message backdrop-filter RenderSurfaces and per-card filter animations inside long scrolling chats */
+  ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not(#ae-x){
+    -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+    background:
+      linear-gradient(90deg,rgba(var(--ae-cyan-rgb),.82) 0%,rgba(var(--ae-pink-rgb),.58) 46%,rgba(var(--ae-violet-rgb),.22) 82%,transparent 100%) 0 30px/100% 1px no-repeat,
+      linear-gradient(90deg,rgba(var(--ae-cyan-rgb),.22) 0%,rgba(var(--ae-pink-rgb),.14) 48%,rgba(var(--ae-violet-rgb),.09) 80%,rgba(var(--ae-cyan-rgb),.03) 100%) 0 0/100% 30px no-repeat,
+      linear-gradient(180deg,var(--ae-cyan) 0%,rgba(var(--ae-violet-rgb),.95) 52%,var(--ae-pink) 100%) 0 0/3px 100% no-repeat,
+      linear-gradient(90deg,transparent 10%,rgba(var(--ae-pink-rgb),.52) 48%,rgba(var(--ae-cyan-rgb),.44) 86%,transparent 100%) 0 100%/100% 1px no-repeat,
+      radial-gradient(240px 130px at 0% 0%,rgba(var(--ae-cyan-rgb),.15),transparent 72%),
+      radial-gradient(260px 150px at 100% 100%,rgba(var(--ae-pink-rgb),.15),transparent 72%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 4px),
+      linear-gradient(165deg,rgba(var(--ae-plum2-rgb),.90) 0%,rgba(var(--ae-surface-rgb),.88) 54%,rgba(var(--ae-plum-rgb),.93) 100%) !important}
+  ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not(#ae-x)::before{animation:none !important}
+  ${K} [class*="_userRow"] [class*="_bubble"]:not(#ae-x){
+    -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+    background:
+      linear-gradient(180deg,var(--ae-pink) 0%,var(--ae-violet) 100%) right 0 top 0/3px 100% no-repeat,
+      ${USER_CREST_DARK} left 2px bottom 2px/82px 82px no-repeat,
+      radial-gradient(190px 100px at 100% 0%,rgba(var(--ae-pink-rgb),.28),transparent 72%),
+      linear-gradient(135deg,rgba(var(--ae-pink-rgb),.36) 0%,rgba(var(--ae-violet-rgb),.32) 52%,rgba(var(--ae-plum2-rgb),.90) 100%) !important}
+  html[style*="color-scheme: light"][data-aemeath][data-ae-skin] [class*="_userRow"] [class*="_bubble"]:not(#ae-x){
+    background:
+      linear-gradient(180deg,var(--ae-pink) 0%,var(--ae-violet) 100%) right 0 top 0/3px 100% no-repeat,
+      linear-gradient(135deg,rgba(255,222,240,.95),rgba(238,228,255,.92)) !important}
+  ${K} [class*="ROF66W_bubbleWidth"]:not(#ae-x),
+  ${K} [class*="ROF66W_bubble"]:not(#ae-x){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  ${K} [data-turn-process]:not(#ae-x){
+    -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+    background:
+      linear-gradient(90deg,var(--ae-cyan),var(--ae-violet) 55%,var(--ae-pink)) 0 100%/100% 1.5px no-repeat,
+      linear-gradient(95deg,rgba(var(--ae-cyan-rgb),.18) 0%,rgba(var(--ae-violet-rgb),.16) 52%,rgba(var(--ae-pink-rgb),.13) 100%),
+      rgba(var(--ae-plum2-rgb),.86) !important}
+}
 
 /* ================= composer: stop the model row sliding under the dock ================= */
-${K} [data-composer-seat]{background:linear-gradient(180deg,rgba(var(--ae-plum-rgb),0) 0,rgba(var(--ae-plum-rgb),.78) 26px,rgba(var(--ae-plum-rgb),.9)) !important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+${K} [data-composer-seat]{background:linear-gradient(180deg,rgba(var(--ae-plum-rgb),0) 0,rgba(var(--ae-plum-rgb),.82) 26px,rgba(var(--ae-plum-rgb),.92)) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html[style*="color-scheme: light"][data-aemeath][data-ae-skin] [data-composer-seat]{background:linear-gradient(180deg,rgba(255,247,251,0),rgba(255,247,251,.85) 26px,rgba(255,247,251,.94)) !important}
 ${K} [data-composer-card] [class$="_row"]{flex-wrap:wrap !important;row-gap:6px !important}
 /* popups rendered inside the composer (e.g. GitHub connect) use position:fixed; a blurred ancestor turns

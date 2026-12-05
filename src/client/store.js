@@ -12,7 +12,8 @@ const DEFAULTS = {
   // appearance
   skin: true,               // pink/plum token layer + component skin
   scheme: 'dark',           // 'dark' | 'light' | 'follow'
-  background: 'night',      // 'night' | 'night-dim' | 'custom' | 'none'
+  background: 'starlight',  // 'starlight' (procedural) | 'night' | 'night-dim' | 'custom' | 'none'
+  bgMotion: 'soft',         // starlight motion: 'static' | 'soft' | 'full'
   bgDim: 0.45,              // 0..0.9 veil over the background image
   bgBlur: 0,                // px
   scanlines: true,
@@ -88,6 +89,13 @@ function load() {
     if (merged.settingsStyle === 'resonance') merged.settingsStyle = 'starlight';
     merged.settingsRev = 4;
   }
+  // v5: the procedural starlight sky becomes the default background; a save
+  // that still carried the old pixel-night default moves over once.
+  if ((merged.settingsRev || 0) < 5) {
+    if (merged.background === 'night') merged.background = 'starlight';
+    merged.settingsRev = 5;
+  }
+  if (!['static', 'soft', 'full'].includes(merged.bgMotion)) merged.bgMotion = 'soft';
   return merged;
 }
 

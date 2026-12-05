@@ -350,6 +350,101 @@ const CSS = `
   @D@ .ae-st-count{display:none}
   @D@ .ae-st-foot:not([data-split]) .ae-st-count{display:block;flex:1;text-align:center}
 }
+/* ========== Light Scheme: Dawn Sakura Starlight Settings ========== */
+@RSL@{
+  --sl-ink:#fdf5fa;--sl-ink2:#fffcfe;
+  --sl-line:rgba(164,98,176,.16);--sl-line2:rgba(196,92,162,.28);
+  --sl-text:#2d1942;--sl-mute:#6b5582;--sl-dim:#9580ad;
+  --sl-pink:#e24596;--sl-pink-rgb:226,69,150;--sl-violet:#7c5be8;--sl-violet-rgb:124,91,232;--sl-cyan:#128fae;--sl-cyan-rgb:18,143,174;--sl-gold:#c47a0e;
+}
+@DL@[data-ae-settings="plugins"]{--sl-acc:var(--sl-violet);--sl-acc-rgb:var(--sl-violet-rgb);--sl-acc2:var(--sl-cyan);--sl-acc2-rgb:var(--sl-cyan-rgb)}
+@OL@ [class*="VOzbGW_mask"]{
+  background:
+    radial-gradient(70% 55% at 15% 0%,rgba(var(--sl-pink-rgb),.18),transparent 62%),
+    radial-gradient(60% 50% at 100% 100%,rgba(var(--sl-violet-rgb),.16),transparent 66%),
+    rgba(246,235,248,.68) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.15) !important;backdrop-filter:blur(12px) saturate(1.15) !important;
+}
+@DL@[data-ae-deck]{
+  --dsw-alias-label-primary:var(--sl-text);--dsw-alias-label-secondary:var(--sl-mute);--dsw-alias-label-tertiary:var(--sl-dim);
+  --dsw-alias-bg-layer-1:#ffffff;--dsw-alias-bg-layer-2:#fcf4fa;
+  background:
+    radial-gradient(55% 42% at 0% 0%,rgba(var(--sl-acc-rgb),.16),transparent 70%),
+    radial-gradient(50% 45% at 100% 100%,rgba(var(--sl-acc2-rgb),.14),transparent 70%),
+    linear-gradient(90deg,rgba(250,235,246,.72) 0 var(--sl-rail),transparent var(--sl-rail)),
+    linear-gradient(180deg,var(--sl-ink2),var(--sl-ink)) !important;
+  box-shadow:0 0 0 1px rgba(180,108,176,.22),0 26px 76px rgba(102,48,118,.22),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+@DL@[data-ae-deck] [class*="VOzbGW_close"],
+@DL@[data-ae-deck] [class*="VOzbGW_actions"] button,
+@DL@ .ae-st-arrow{
+  background:rgba(255,255,255,.82) !important;color:var(--sl-text) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 8px rgba(120,60,126,.1) !important;
+}
+@DL@ .ae-st-title b{text-shadow:0 1px 0 rgba(255,255,255,.9)}
+@DL@ .ae-cr-ico{background:linear-gradient(135deg,var(--sl-acc),var(--sl-acc2));box-shadow:0 4px 12px rgba(var(--sl-acc-rgb),.28)}
+@DL@ .ae-st-tabs{background:rgba(160,100,176,.11);box-shadow:inset 0 0 0 1px var(--sl-line)}
+@DL@ .ae-st-tab{color:var(--sl-mute)}
+@DL@ .ae-st-tab[data-active]{color:#fff;background:linear-gradient(135deg,var(--sl-acc),var(--sl-acc2));box-shadow:0 4px 12px rgba(var(--sl-acc-rgb),.3)}
+@DL@ .ae-pl:hover{background:rgba(var(--sl-acc-rgb),.08);color:var(--sl-text)}
+@DL@ .ae-pl-ico{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--sl-line);color:var(--sl-mute)}
+@DL@ .ae-pl[data-active]{color:#fff;background:linear-gradient(90deg,var(--sl-acc),var(--sl-acc2));box-shadow:0 6px 16px -4px rgba(var(--sl-acc-rgb),.36)}
+@DL@ .ae-pl[data-active] .ae-pl-en,@DL@ .ae-pl[data-active] .ae-pl-no{color:rgba(255,255,255,.88)}
+@DL@ .ae-pl[data-active] .ae-pl-ico{color:var(--sl-acc);background:#fff;box-shadow:none}
+@GENL@ @ROW@,@GENL@ div:not([class]):has(> label + p),
+@OPTL@ @CARDS@,@DL@[data-ae-deck] @RT@,@OPTL@ .ae-panel .ae-sec{
+  background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(254,246,252,.86)) !important;
+  border-color:var(--sl-line) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 6px 18px -6px rgba(126,64,132,.12) !important;
+}
+@GENL@ @ROW@:is(:hover,:focus-within){
+  border-color:rgba(var(--sl-acc-rgb),.44) !important;
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,240,250,.94)) !important;
+  box-shadow:0 8px 22px -6px rgba(var(--sl-acc-rgb),.18),inset 0 1px 0 #fff !important;
+}
+@OPTL@ @SEL@,@OPTL@ select,@OPTL@ @BTN2@,@OPTL@ button[class*="iconButton"],
+@OPTL@ :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea),
+@OPTL@ :is([class*="bVCLcG_stepper"],[class*="bVCLcG_value"]),
+@OPTL@ button[class*="_8HJdBW_themeCube"]{
+  background:rgba(255,255,255,.88) !important;color:var(--sl-text) !important;border-color:var(--sl-line2) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(120,60,126,.06) !important;
+}
+@OPTL@ select option{background:#fff8fc;color:var(--sl-text)}
+@OPTL@ button[class*="_8HJdBW_themeCube"]:is([aria-pressed="true"],[class*="_8HJdBW_selected"]){
+  color:var(--sl-acc) !important;background:linear-gradient(160deg,rgba(var(--sl-acc-rgb),.14),rgba(var(--sl-acc2-rgb),.08)) !important;
+}
+@OPTL@ @SW@,@OPTL@ button.re-setting-switch,@OPTL@ .ae-panel button.ae-sw.ae-sw{
+  background:rgba(166,112,176,.22) !important;border-color:var(--sl-line2) !important;box-shadow:inset 0 1px 2px rgba(100,50,110,.12) !important;
+}
+@OPTL@ @SW@ > *,@OPTL@ button.re-setting-switch::after,@OPTL@ .ae-panel button.ae-sw.ae-sw::after{
+  background:#fff !important;box-shadow:0 1px 4px rgba(100,50,110,.26) !important;
+}
+@OPTL@ @SW@[aria-checked="true"],@OPTL@ button.re-setting-switch.is-on,@OPTL@ .ae-panel button.ae-sw.ae-sw[aria-checked="true"]{
+  background:linear-gradient(135deg,var(--sl-acc),var(--sl-acc2)) !important;border-color:transparent !important;
+}
+@DL@[data-ae-deck] [class*="LcmJYa_amount"]{color:var(--sl-gold) !important;text-shadow:none !important}
+@DL@[data-ae-deck] [class*="LcmJYa_avatar"]{background:url("@PET@") -7px -369px/430px auto no-repeat,radial-gradient(circle at 50% 40%,#ffd8ee,#efe4ff) !important}
+@OPTL@ :is(a,button):is([class*="danger" i]){color:#c8234c !important;border-color:rgba(216,42,88,.38) !important;background:rgba(255,88,124,.1) !important}
+@OPTL@ .ae-panel .ae-hero{
+  background:linear-gradient(135deg,rgba(var(--sl-acc-rgb),.14),rgba(var(--sl-acc2-rgb),.12) 60%,rgba(255,255,255,.92)) !important;
+  box-shadow:0 8px 22px -8px rgba(126,64,132,.18),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+@OPTL@ .ae-panel .ae-row{border-top:1px solid rgba(164,98,176,.14)}
+@OPTL@ .ae-panel .ae-seg{background:rgba(160,100,176,.1);border-color:var(--sl-line2)}
+@OPTL@ .ae-panel .ae-seg button{color:var(--sl-mute)}
+@OPTL@ .ae-panel .ae-seg button[aria-pressed="true"]{color:#fff !important;background:linear-gradient(135deg,var(--sl-acc),var(--sl-acc2))}
+@OPTL@ .ae-panel .ae-swatch,@OPTL@ .ae-panel .ae-item{background:rgba(255,255,255,.85);border-color:var(--sl-line);color:var(--sl-text)}
+@OPTL@ .ae-panel .ae-swatch[aria-checked="true"]{background:rgba(var(--sl-acc-rgb),.12);border-color:var(--sl-acc)}
+@OPTL@ .ae-panel .ae-btn{background:rgba(255,255,255,.88);color:var(--sl-text);border-color:var(--sl-line2)}
+@media (max-width:760px){
+  @OL@ [class*="VOzbGW_mask"]{background:#fdf4fa !important}
+  @DL@[data-ae-deck]{
+    background:radial-gradient(90% 32% at 0% 0%,rgba(var(--sl-acc-rgb),.16),transparent 70%),radial-gradient(80% 36% at 100% 100%,rgba(var(--sl-acc2-rgb),.14),transparent 70%),linear-gradient(180deg,var(--sl-ink2),var(--sl-ink)) !important;
+  }
+  @DL@ .ae-pl{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--sl-line);color:var(--sl-mute)}
+  @DL@ .ae-pl[data-active]{background:linear-gradient(135deg,var(--sl-acc),var(--sl-acc2));color:#fff;box-shadow:0 4px 14px rgba(var(--sl-acc-rgb),.32)}
+  @DL@ .ae-st-foot{background:rgba(255,248,253,.92);border-top:1px solid var(--sl-line)}
+}
 @media (prefers-reduced-motion:reduce){
   @D@[data-ae-deck],@O@ [class*="VOzbGW_mask"],@D@ .ae-pl,@D@ .ae-st-tab,@D@ .ae-st-progress::after{animation:none !important;transition:none !important}
 }
@@ -357,12 +452,17 @@ const CSS = `
 
 function buildStarCss() {
   const RS = 'html[data-aemeath][data-ae-set-style="starlight"]';
+  const RSL = 'html[style*="color-scheme: light"][data-aemeath][data-ae-set-style="starlight"]';
   const D = RS + ' [data-shortcut-modal="settings"]';
+  const DL = RSL + ' [data-shortcut-modal="settings"]';
   const OPT = D + '[data-ae-deck] [class*="VOzbGW_options"]';
+  const OPTL = DL + '[data-ae-deck] [class*="VOzbGW_options"]';
   const map = {
-    RS, D, OPT,
+    RS, RSL, D, DL, OPT, OPTL,
     O: RS + ' [class*="VOzbGW_overlay"]:has([data-shortcut-modal="settings"])',
+    OL: RSL + ' [class*="VOzbGW_overlay"]:has([data-shortcut-modal="settings"])',
     GEN: OPT + ' [class*="_WvWnq_section"]',
+    GENL: OPTL + ' [class*="_WvWnq_section"]',
     ROW, TITLES, HEAD, SEL, SW, BTN2, CARDS, RT,
     EMBLEM: asset('dsu-emblem.webp'), PET: asset('pet-half.webp'),
   };

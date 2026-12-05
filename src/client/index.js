@@ -19,6 +19,7 @@ const settingsSplit = require('./settings-split.js');
 const settingsDeck = require('./settings-deck.js');
 const polestar = require('./polestar.js');
 const chrome = require('./chrome.js');
+const todo = require('./todo.js');
 const ICONS = require('./icons.js');
 
 const NAME = 'dsh-aemeath-theme';
@@ -102,6 +103,7 @@ function apply(ctx) {
   ctx.effect(() => keyboard.install(ctx), `${NAME}: keyboard guard`);
   ctx.effect(() => polestar.install(), `${NAME}: polestar slider`);
   ctx.effect(() => chrome.install(), `${NAME}: chat chrome`);
+  ctx.effect(() => todo.install(), `${NAME}: task rail`);
   // The quick menu opens only from a tap on the pixel Aemeath.
   let menu = null;
   ctx.effect(() => {
@@ -140,7 +142,7 @@ function apply(ctx) {
 /** Pager helpers from the bundled mobile-nav (horizontal pager on phones). */
 function pagerApi() {
   const frame = () => document.querySelector('[data-mobile-nav="frame"]');
-  const left = (f) => { const s = f.firstElementChild; return s && s.offsetWidth > 0 ? s.offsetWidth : f.clientWidth; };
+  const left = (f) => { const s = f.querySelector(':scope > [class*="_sidebarCol"]') || f.firstElementChild; return s && s.offsetWidth > 0 ? s.offsetWidth : f.clientWidth; };
   const navigatePager = (page, fallback) => {
     const f = frame();
     if (!f || f.scrollWidth <= f.clientWidth + 4) { fallback(); return; }
@@ -157,3 +159,4 @@ function pagerApi() {
 }
 
 exports.apply = apply;
+
