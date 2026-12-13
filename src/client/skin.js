@@ -129,10 +129,10 @@ ${S}[data-ae-skin] [class*="_markdown"] blockquote{border-left:3px solid var(--a
 ${S}[data-ae-skin] [class*="_markdown"] :is(th,td){border-color:rgba(var(--ae-pink-rgb),.25) !important}
 ${S}[data-ae-skin] [class*="_markdown"] th{background:rgba(var(--ae-pink-rgb),.12)}
 ${S}[data-ae-skin] [class*="_markdown"] li::marker{color:var(--ae-pink)}
-${S}[data-ae-skin] [class*="_markdown"] hr{border:0;height:2px;background:repeating-linear-gradient(90deg,var(--ae-pink) 0 4px,transparent 4px 8px);opacity:.5}
+${S}[data-ae-skin] [class*="_markdown"] hr{border:0;height:1px;border-radius:1px;background:linear-gradient(90deg,transparent,rgba(var(--ae-pink-rgb),.7) 22%,rgba(255,255,255,.75) 50%,rgba(var(--ae-cyan-rgb),.7) 78%,transparent);opacity:.7}
 ${S}[data-ae-skin] [data-turn-process],${S}[data-ae-skin] [data-step-process] > button{border-radius:3px !important}
 ${S}[data-ae-skin] [data-step-process-icon]{color:var(--ae-cyan)}
-${S}[data-ae-skin] [data-disclosure-row]{border-radius:3px !important}
+${S}[data-ae-skin] [data-disclosure-row]{border-radius:10px !important}
 ${S}[data-ae-skin] [data-turn-trigger] > button{border-radius:3px !important;border:1px solid rgba(var(--ae-pink-rgb),.3) !important;background:rgba(var(--ae-plum3-rgb),.5) !important}
 ${S}[data-ae-skin] [data-turn-tail] button,${S}[data-ae-skin] [data-chat-flow-kind="user"] [data-clock] button{border-radius:3px !important;color:var(--ae-pink-soft)}
 @media (max-width:760px){
@@ -169,8 +169,15 @@ ${S}[data-ae-capsule] .dsh-reasoning-model__trigger:hover:not(:disabled){border-
 ${S}[data-ae-capsule] .dsh-reasoning-model__model{font-weight:600;letter-spacing:.2px}
 ${S}[data-ae-capsule] .dsh-reasoning-model__bolt{color:var(--ae-pink) !important;filter:drop-shadow(0 0 3px rgba(var(--ae-pink-rgb),.6))}
 ${S}[data-ae-capsule] .dsh-reasoning-model__chevron{color:var(--ae-pink-soft) !important}
-${S}[data-ae-capsule] .dsh-reasoning-model__popover{border:1px solid rgba(var(--ae-pink-rgb),.5) !important;border-radius:4px !important;background:${brackets('var(--ae-cyan)', 12, 2)},rgba(20,16,40,.97) !important;box-shadow:0 0 0 1px #0d091b,0 14px 34px rgba(0,0,0,.55),0 0 24px rgba(var(--ae-pink-rgb),.22) !important}
-html[style*="color-scheme: light"][data-ae-capsule] .dsh-reasoning-model__popover{background:${brackets('var(--ae-pink)', 12, 2)},rgba(255,250,253,.98) !important}
+${S}[data-ae-capsule] .dsh-reasoning-model__popover{border:1px solid rgba(255,222,244,.22) !important;border-radius:20px !important;
+  background:radial-gradient(110% 50% at 0% 0%,rgba(var(--ae-pink-rgb),.22),transparent 60%),radial-gradient(90% 45% at 100% 100%,rgba(var(--ae-cyan-rgb),.14),transparent 62%),linear-gradient(166deg,rgba(46,31,80,.95) 0%,rgba(25,18,50,.96) 55%,rgba(16,12,35,.97) 100%) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:0 24px 54px -16px rgba(5,2,18,.8),0 10px 30px -14px rgba(var(--ae-pink-rgb),.36),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(var(--ae-cyan-rgb),.16) !important}
+${S}[data-ae-capsule] .dsh-reasoning-model__popover::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1.5px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(var(--ae-pink-rgb),.85) 26%,rgba(255,255,255,.92) 50%,rgba(var(--ae-cyan-rgb),.85) 74%,transparent);opacity:.9}
+html[style*="color-scheme: light"][data-ae-capsule] .dsh-reasoning-model__popover{border-color:rgba(242,76,158,.26) !important;
+  background:radial-gradient(110% 50% at 0% 0%,rgba(255,150,205,.2),transparent 60%),radial-gradient(90% 45% at 100% 100%,rgba(140,200,255,.16),transparent 62%),linear-gradient(166deg,rgba(255,251,254,.97),rgba(249,241,255,.97)) !important;
+  box-shadow:0 22px 46px -18px rgba(120,60,140,.38),inset 0 1px 0 #fff !important}
 ${S}[data-ae-capsule] .dsh-reasoning-model__section-label{font-family:var(--ae-font-px);font-size:20px;line-height:20px;font-weight:400;color:var(--ae-pink-soft) !important}
 ${S}[data-ae-capsule] .dsh-reasoning-model__option,${S}[data-ae-capsule] .dsh-reasoning-model__provider-toggle{border-radius:3px !important}
 ${S}[data-ae-capsule] .dsh-reasoning-model__option[aria-selected="true"]{background:linear-gradient(90deg,rgba(var(--ae-pink-rgb),.3),rgba(var(--ae-violet-rgb),.12)) !important;box-shadow:inset 3px 0 0 var(--ae-pink)}

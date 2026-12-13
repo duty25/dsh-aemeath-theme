@@ -160,8 +160,8 @@ ${CARD}${X}{
 ${DOCK}${X}{
   background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(var(--ae-plum2-rgb),.48)) !important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.2),0 10px 24px -16px rgba(0,0,0,.6) !important}
-${DOCK} :is(button[class*="_pill"],.dsh-subscription-usage-pill)${X}{background:rgba(255,255,255,.07) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14) !important}
-${DOCK} button[class*="JObwrW_trigger"]${X}{background:linear-gradient(90deg,rgba(var(--ae-pink-rgb),.26),rgba(var(--ae-violet-rgb),.18)) !important;box-shadow:inset 0 0 0 1px rgba(var(--ae-pink-rgb),.44) !important}
+${DOCK} :is(button[class*="_pill"],.dsh-subscription-usage-pill)${X}:not(:hover):not([aria-expanded="true"]){background:transparent !important;box-shadow:none !important}
+${DOCK} button[class*="JObwrW_trigger"]:not([data-ae-level])${X}{background:linear-gradient(90deg,rgba(var(--ae-pink-rgb),.26),rgba(var(--ae-violet-rgb),.18)) !important;box-shadow:inset 0 0 0 1px rgba(var(--ae-pink-rgb),.44) !important}
 ${S} [data-mobile-nav="composer-toggle"]${X}{
   background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(var(--ae-plum2-rgb),.46)) !important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.17),inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -10px rgba(0,0,0,.6) !important}
@@ -314,9 +314,12 @@ const isLight = () => /color-scheme:\s*light/.test(document.documentElement.getA
 function paintSky(cv, W, H, cityH, mobile) {
   const S = 2;
   const w = Math.ceil(W / S), h = Math.ceil(H / S);
-  cv.width = w; cv.height = h;
   if (!cv || w < 8 || h < 8) return false;
-  const ctx = cv.getContext('2d');
+  // Paint on a CPU-backed scratch canvas (the pixel pass reads it back), then hand
+  // the finished frame to the visible canvas in one draw.
+  const work = document.createElement('canvas');
+  work.width = w; work.height = h;
+  const ctx = work.getContext('2d', { willReadFrequently: true });
   if (!ctx) return false;
   const P = readPalette();
   const light = isLight();
@@ -498,6 +501,10 @@ function paintSky(cv, W, H, cityH, mobile) {
   for (const [fx, fy, cw, chh] of puffs) cloud(fx * w + (rnd() - 0.5) * 16, Math.min(fy * h, streakY - 30), cw * (0.9 + rnd() * 0.2), chh, light ? 0.9 : 0.9, TONES.lit);
   void half;
   ctx.putImageData(img, 0, 0);
+  cv.width = w; cv.height = h;
+  const out = cv.getContext('2d');
+  if (!out) return false;
+  out.drawImage(work, 0, 0);
   return true;
 }
 
@@ -519,6 +526,7 @@ function mount(bg) {
   let wasHidden = document.hidden;
   let probeTicks = 0;
   let lastResumeAt = 0;
+  let startedAt = 0;
 
   function center(W) {
     const el = document.querySelector('[data-phase]');
@@ -597,7 +605,10 @@ function mount(bg) {
       return;
     }
     if (!paused) {
-      probeTicks = (probeTicks + 1) % 4;
+      // A readback stalls the GPU pipeline, so probe every 4 s only for the first
+      // 30 s after start/resume (when eviction happens) and every 60 s afterwards.
+      const every = Date.now() - Math.max(lastResumeAt, startedAt) < 30000 ? 4 : 60;
+      probeTicks = (probeTicks + 1) % every;
       if (probeTicks === 0 && isCanvasBlank($('.ae-sl-paint'))) {
         painted = '';
         layout(true);
@@ -625,6 +636,7 @@ function mount(bg) {
     active = true;
     wasHidden = document.hidden;
     probeTicks = 0;
+    startedAt = Date.now();
     layout(true);
     tick();
     timer = setInterval(tick, 1000);

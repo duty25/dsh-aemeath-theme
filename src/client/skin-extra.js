@@ -154,7 +154,6 @@ html[data-aemeath][data-ae-font="pixel-title"] [data-phase] header [data-convers
 html[data-aemeath][data-ae-font="pixel-title"] [class*="_navLabel"],
 html[data-aemeath][data-ae-font="pixel-title"] [class*="_navTitle"],
 html[data-aemeath][data-ae-font="pixel-title"] [class*="_panelTitle"],
-html[data-aemeath][data-ae-font="pixel-title"] [class*="Mbwy4a_title"],
 html[data-aemeath][data-ae-font="pixel-title"] .ae-brand-name b{font-family:var(--ae-font-px) !important;font-weight:400 !important;letter-spacing:.5px}
 html[data-aemeath][data-ae-font="pixel-title"] [data-phase] header [class*="_crumbs"]{font-size:20px !important;line-height:22px !important}
 html[data-aemeath][data-ae-font="pixel-title"] [data-phase] header [data-conversation-tabs] button{font-size:20px !important;line-height:20px !important}
@@ -202,14 +201,10 @@ ${K} [data-phase] header [data-conversation-tabs] button[class*="Active"]::befor
 ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not(#ae-x){
   position:relative !important;
   padding:40px 15px 16px 18px !important;
-  border-radius:0 !important;
+  border-radius:18px !important;corner-shape:round;
   background:
-    /* top-right 14px chamfer neon edge */
-    linear-gradient(225deg,transparent 8.8px,rgba(var(--ae-cyan-rgb),.88) 9.1px,rgba(var(--ae-pink-rgb),.78) 10.6px,transparent 11px) top right/16px 16px no-repeat,
-    /* bottom-left 12px chamfer neon edge */
-    linear-gradient(45deg,transparent 7.4px,rgba(var(--ae-pink-rgb),.82) 7.7px,rgba(var(--ae-violet-rgb),.7) 9.1px,transparent 9.5px) bottom left/14px 14px no-repeat,
-    /* top-left corner precision highlight */
-    linear-gradient(90deg,var(--ae-cyan),transparent) 3px 0/44px 1.5px no-repeat,
+    /* top specular glint */
+    linear-gradient(90deg,transparent,rgba(var(--ae-cyan-rgb),.85) 18%,rgba(255,255,255,.9) 34%,rgba(var(--ae-pink-rgb),.7) 52%,transparent 72%) 18px 0/calc(100% - 36px) 1.5px no-repeat,
     /* bottom-right Aemeath Polestar & Paper-Plane holographic watermark */
     ${CARD_CREST_DARK} right 6px bottom 6px/114px 114px no-repeat,
     /* header luminous hairline divider at y=30px */
@@ -223,8 +218,6 @@ ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not
     /* ambient corner starlight blooms */
     radial-gradient(240px 130px at 0% 0%,rgba(var(--ae-cyan-rgb),.15),transparent 72%),
     radial-gradient(260px 150px at 100% 100%,rgba(var(--ae-pink-rgb),.15),transparent 72%),
-    /* ultra-fine holographic scanlines */
-    repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 4px),
     /* translucent cosmic glass body */
     linear-gradient(165deg,rgba(var(--ae-plum2-rgb),.82) 0%,rgba(var(--ae-surface-rgb),.76) 54%,rgba(var(--ae-plum-rgb),.86) 100%) !important;
   -webkit-backdrop-filter:blur(12px) saturate(1.24);
@@ -238,7 +231,7 @@ ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not
     inset -1px -1px 0 rgba(var(--ae-pink-rgb),.18),
     0 10px 26px -12px rgba(var(--ae-plum-rgb),.88),
     0 0 22px -6px rgba(var(--ae-cyan-rgb),.18) !important;
-  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,12px 100%,0 calc(100% - 12px))}
+  clip-path:none !important}
 ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not(#ae-x)::before{
   content:"AEMEATH // 通讯" !important;
   position:absolute;left:12px;top:6px;right:auto;width:auto !important;height:18px !important;clip-path:none !important;opacity:1 !important;
@@ -298,8 +291,7 @@ ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"] [cl
 /* Light mode: Sakura Crystal Transmission Card */
 html[style*="color-scheme: light"][data-aemeath][data-ae-skin] [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not(#ae-x){
   background:
-    linear-gradient(225deg,transparent 8.8px,rgba(var(--ae-pink-rgb),.7) 9.1px,rgba(var(--ae-cyan-rgb),.6) 10.6px,transparent 11px) top right/16px 16px no-repeat,
-    linear-gradient(45deg,transparent 7.4px,rgba(var(--ae-pink-rgb),.65) 7.7px,transparent 9.4px) bottom left/14px 14px no-repeat,
+    linear-gradient(90deg,transparent,rgba(var(--ae-pink-rgb),.6) 18%,#fff 34%,rgba(var(--ae-cyan-rgb),.55) 52%,transparent 72%) 18px 0/calc(100% - 36px) 1.5px no-repeat,
     ${CARD_CREST_LIGHT} right 6px bottom 6px/114px 114px no-repeat,
     linear-gradient(90deg,rgba(var(--ae-pink-rgb),.55),rgba(var(--ae-cyan-rgb),.38) 55%,transparent) 0 30px/100% 1px no-repeat,
     linear-gradient(90deg,rgba(var(--ae-pink-rgb),.16),rgba(var(--ae-cyan-rgb),.09) 55%,transparent) 0 0/100% 30px no-repeat,
@@ -425,33 +417,6 @@ ${K} [data-step-process-content]{
   border-left:1px solid rgba(var(--ae-cyan-rgb),.18);
   margin-left:9px;padding-left:10px}
 
-/* ================= ask-user question card ================= */
-${K} [class*="Mbwy4a_card"],${K} [class*="LVzXQa_card"]{
-  border-radius:0 !important;border:2px solid rgba(var(--ae-pink-rgb),.6) !important;
-  background:${'linear-gradient(var(--ae-cyan),var(--ae-cyan)) top left/14px 2px no-repeat,linear-gradient(var(--ae-cyan),var(--ae-cyan)) top left/2px 14px no-repeat,linear-gradient(var(--ae-cyan),var(--ae-cyan)) bottom right/14px 2px no-repeat,linear-gradient(var(--ae-cyan),var(--ae-cyan)) bottom right/2px 14px no-repeat'},rgba(var(--ae-surface-rgb),.94) !important;
-  box-shadow:4px 4px 0 rgba(var(--ae-plum-rgb),.8),0 0 26px rgba(var(--ae-pink-rgb),.22) !important;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-${K} [class*="Mbwy4a_eyebrow"]{font-family:var(--ae-font-px) !important;font-size:20px !important;line-height:20px !important;transform:scale(.6);transform-origin:left;color:var(--ae-cyan) !important;letter-spacing:1px}
-${K} [class*="Mbwy4a_eyebrow"]::before{content:"爱弥斯想问你 · ";padding-left:18px;background:url("${asset('polestar-tag.png')}") 0 50%/14px 14px no-repeat;image-rendering:pixelated}
-${K} [class*="Mbwy4a_title"]{color:var(--ae-pink-soft) !important}
-${K} [class*="Mbwy4a_option"]{border-radius:0 !important;border:1px solid rgba(var(--ae-pink-rgb),.22) !important;background:rgba(var(--ae-plum3-rgb),.45) !important;margin-bottom:4px}
-${K} [class*="Mbwy4a_option"]:hover{border-color:rgba(var(--ae-pink-rgb),.55) !important}
-${K} [class*="Mbwy4a_optionSelected"]{border-color:var(--ae-pink) !important;background:linear-gradient(90deg,rgba(var(--ae-pink-rgb),.30),rgba(var(--ae-violet-rgb),.14)) !important;box-shadow:inset 3px 0 0 var(--ae-pink) !important}
-${K} [class*="Mbwy4a_number"]{border-radius:0 !important;background:var(--ae-pink) !important;color:var(--ae-plum) !important;font-family:var(--ae-font-px);font-weight:400 !important}
-${K} [class*="Mbwy4a_optionSelected"] [class*="Mbwy4a_number"]{background:var(--ae-cyan) !important}
-${K} [class*="Mbwy4a_checkbox"]{border-radius:0 !important}
-${K} [class*="Mbwy4a_checkboxChecked"]{background:var(--ae-pink) !important;border-color:var(--ae-pink) !important}
-${K} [class*="Mbwy4a_field"],${K} [class*="Mbwy4a_customRow"]{border-radius:0 !important}
-${K} [class*="Mbwy4a_footer"] button,${K} [class*="LVzXQa_actions"] button,${K} [class*="mna1RW_actionRow"] button{border-radius:0 !important}
-${K} [class*="Mbwy4a_footerActions"] button:last-child,${K} [class*="LVzXQa_actions"] button:last-child{
-  border:2px solid var(--ae-pink) !important;background:var(--ae-pink) !important;color:var(--ae-plum) !important;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),2px 2px 0 rgba(var(--ae-plum-rgb),.8) !important}
-${K} [class*="Mbwy4a_progress"]{background:repeating-linear-gradient(90deg,var(--ae-pink) 0 6px,transparent 6px 8px) !important}
-
-/* ================= approval card ================= */
-${K} [class*="mna1RW_card"]{border-radius:0 !important;border:2px solid rgba(var(--ae-gold-rgb,255,215,106),.65) !important;box-shadow:4px 4px 0 rgba(var(--ae-plum-rgb),.8) !important}
-${K} [class*="mna1RW_strip"]{font-family:var(--ae-font-px);font-size:20px !important;line-height:20px !important;background:repeating-linear-gradient(135deg,rgba(255,215,106,.18) 0 8px,rgba(255,215,106,.08) 8px 16px) !important}
-${K} [class*="mna1RW_command"]{border-radius:0 !important;border:1px solid rgba(var(--ae-cyan-rgb),.3) !important;background:rgba(var(--ae-plum-rgb),.75) !important}
-
 /* (settings dialog styles moved to settings-skin.js) */
 /* ================= sidebar ================= */
 ${K} [class*="_sidebarCol"] [class*="hHd-Xa_root"],${K} [class*="hHd-Xa_root"]{background:linear-gradient(180deg,rgba(var(--ae-plum2-rgb,26,25,52),.55),rgba(var(--ae-plum-rgb),.25)) !important}
@@ -469,7 +434,6 @@ ${K} [role="menu"],${K} [role="listbox"],${K} [data-phase] header [class$="_menu
   border-radius:0 !important;border:2px solid rgba(var(--ae-pink-rgb),.45) !important;background:rgba(var(--ae-plum2-rgb,26,25,52),.97) !important;box-shadow:4px 4px 0 rgba(0,0,0,.4) !important}
 ${K} [role="menuitem"],${K} [role="option"]{border-radius:0 !important}
 ${K} [role="menuitem"]:hover,${K} [role="option"]:hover,${K} [role="option"][aria-selected="true"]{background:rgba(var(--ae-pink-rgb),.2) !important}
-${K} [role="dialog"]:not([class*="_panel"]):not(#aemeath-sheet){border-radius:0 !important}
 
 
 /* ================= hero: brand headline, no preview badge ================= */
@@ -524,8 +488,6 @@ ${K} [data-phase] header button[class*="QsffPG_trigger"]{position:relative;borde
 ${K} [data-phase] header button[class*="QsffPG_trigger"]::before{content:"";position:absolute;left:8px;top:50%;width:12px;height:12px;margin-top:-6px;background:currentColor;-webkit-mask:${svgUrl('echo')} center/contain no-repeat;mask:${svgUrl('echo')} center/contain no-repeat}
 ${K} [data-phase] header button[class*="QsffPG_trigger"][aria-label*="运行中"]::before{background:var(--ae-pink);animation:ae-twinkle 1.2s steps(2) infinite}
 ${K} [data-phase] header button[class*="QsffPG_trigger"][aria-label*="运行中"]{box-shadow:inset 0 0 0 1px rgba(var(--ae-pink-rgb),.3),0 0 8px rgba(var(--ae-pink-rgb),.18) !important}
-${K} [class*="QsffPG_panel"],${K} [class*="QsffPG_menu"]{border-radius:0 !important;border:2px solid rgba(var(--ae-cyan-rgb),.45) !important;background:rgba(var(--ae-plum2-rgb,26,25,52),.97) !important;box-shadow:4px 4px 0 rgba(0,0,0,.4) !important}
-${K} [class*="QsffPG_rowDot"]{border-radius:0 !important}
 
 /* ================= turn-process row ("乐章完成 · 用时 ...") ================= */
 ${K} [data-turn-process]:not(#ae-x){
@@ -810,8 +772,8 @@ ${K} [role="menuitem"][data-ae-dup="settings"]{display:none !important}
 
 /* (settings dialog styles moved to settings-skin.js) */
 /* ================= model picker (thinking-effort capsule): clearer hierarchy ================= */
-html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__popover{border-radius:18px !important;clip-path:none !important;padding:12px !important}
-html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__model-head{padding:2px 4px 10px !important;border-bottom:1px dashed rgba(var(--ae-pink-rgb),.25);margin-bottom:8px}
+html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__popover{border-radius:20px !important;clip-path:none !important;padding:12px !important}
+html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__model-head{padding:2px 4px 10px !important;border-bottom:1px solid rgba(var(--ae-pink-rgb),.16);margin-bottom:8px}
 html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__model-head-value{border-radius:999px;padding:2px 10px !important;background:linear-gradient(90deg,rgba(var(--ae-pink-rgb),.25),rgba(var(--ae-violet-rgb),.18));color:#fff !important;font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__models{gap:6px !important;padding:2px 2px 6px !important}
 html[data-aemeath][data-ae-capsule] .dsh-reasoning-model__provider{flex:none !important;border-radius:14px;background:rgba(var(--ae-plum3-rgb),.35);box-shadow:inset 0 0 0 1px rgba(var(--ae-pink-rgb),.12);overflow:hidden}
@@ -873,7 +835,6 @@ html[data-ae-opening] [class*="VOzbGW_overlay"]{visibility:hidden !important;ani
       linear-gradient(90deg,transparent 10%,rgba(var(--ae-pink-rgb),.52) 48%,rgba(var(--ae-cyan-rgb),.44) 86%,transparent 100%) 0 100%/100% 1px no-repeat,
       radial-gradient(240px 130px at 0% 0%,rgba(var(--ae-cyan-rgb),.15),transparent 72%),
       radial-gradient(260px 150px at 100% 100%,rgba(var(--ae-pink-rgb),.15),transparent 72%),
-      repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 4px),
       linear-gradient(165deg,rgba(var(--ae-plum2-rgb),.90) 0%,rgba(var(--ae-surface-rgb),.88) 54%,rgba(var(--ae-plum-rgb),.93) 100%) !important}
   ${K} [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"]:not(#ae-x)::before{animation:none !important}
   ${K} [class*="_userRow"] [class*="_bubble"]:not(#ae-x){

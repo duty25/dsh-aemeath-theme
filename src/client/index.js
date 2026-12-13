@@ -91,12 +91,20 @@ function apply(ctx) {
   // Boot splash hand-off (the host injects the splash into index.html): reveal
   // the app once the layout has had two frames to settle.
   ctx.effect(() => {
-    let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => document.documentElement.setAttribute('data-aemeath-ready', '')); });
-    return () => cancelAnimationFrame(id);
+    let removeT = 0;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => {
+        document.documentElement.setAttribute('data-aemeath-ready', '');
+        // The splash keeps an infinite sprite animation; remove it after its fade-out.
+        removeT = setTimeout(() => document.getElementById('aemeath-splash')?.remove(), 600);
+      });
+    });
+    return () => { cancelAnimationFrame(id); clearTimeout(removeT); };
   }, `${NAME}: boot reveal`);
 
   // ---------- skin / pet / dock ----------
   const openPanel = () => panel.openSheet(ctx);
+  ctx.effect(() => () => panel.openSheet.close?.(), `${NAME}: theme sheet`);
   ctx.effect(() => skin.install(ctx), `${NAME}: skin`);
   ctx.effect(() => lingo.install(ctx), `${NAME}: wuthering lingo`);
   ctx.effect(() => brand.install(ctx), `${NAME}: brand`);

@@ -5,11 +5,11 @@ const ICONS = require('./icons.js');
 const CELL_SEL = '[class*="VOzbGW_navCell"]';
 const EN = {
   account: 'ACCOUNT', general: 'GENERAL', models: 'MODELS', plugins: 'BUILT-IN',
-  'agent-presets': 'PRESETS', 'archived-sessions': 'ARCHIVE', 'aemeath-theme': 'AEMEATH',
+  'agent-presets': 'PRESETS', 'archived-sessions': 'ARCHIVE', 'aemeath-theme': 'AEMEATH', 'dsh-rp-web': 'ROLEPLAY',
 };
 const ICON_BY_ID = {
   account: 'user', general: 'sliders', models: 'robot', plugins: 'androids', 'agent-presets': 'users',
-  'archived-sessions': 'book', 'aemeath-theme': 'heart',
+  'archived-sessions': 'book', 'aemeath-theme': 'heart', 'dsh-rp-web': 'message',
 };
 const ICON_BY_WORD = [
   [/thinking|effort|reason/, 'sparkle'], [/subscri|codex|cursor|account|usage-pill/, 'cloud'],
@@ -22,7 +22,7 @@ const SHORT = {
   account: '账号', general: '通用', models: '模型', plugins: '插件', 'agent-presets': '预设', 'archived-sessions': '归档',
   'aemeath-theme': '爱弥斯', 'thinking-effort': '档位', 'token-usage': '用量', 'prompt-prep': '预处理', 'system-prompt-patch': '提示词',
   'plugin-quarantine': '隔离', 'nai2api-image': '生图', market: '市场', 'super-injector-plugins': '注入', 'dsh-hyperframes': '视频',
-  'session-pair': '协作', subscriptions: '订阅', 'claude-code-kernel': '内核', 'codex-subscription': 'Codex', 'cursor-subscription': 'Cursor',
+  'session-pair': '协作', subscriptions: '订阅', 'claude-code-kernel': '内核', 'codex-subscription': 'Codex', 'cursor-subscription': 'Cursor', 'dsh-rp-web': '角色扮演',
 };
 const SCENES = {
   official: ['系统设置', 'SYSTEM · 星炬终端'], plugins: ['插件中心', 'MODULES · 声骸工坊'], all: ['设置', 'SETTINGS · 星炬终端'],

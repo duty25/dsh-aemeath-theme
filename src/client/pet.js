@@ -63,11 +63,25 @@ const CSS = `
 @keyframes ae-pet-stretch{0%,100%{transform:scale(1,1)}30%,60%{transform:scale(.94,1.1)}75%{transform:scale(1.06,.94)}}
 @keyframes ae-pet-startle{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) scale(1.04)}}
 #aemeath-pet .ae-pet-shadow{position:absolute;left:50%;bottom:2px;width:46%;height:6px;transform:translateX(-50%);background:rgba(13,9,27,.45);border-radius:50%;filter:blur(1px);z-index:-1}
-#aemeath-pet .ae-pet-bubble{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);max-width:210px;width:max-content;padding:4px 9px 5px;font:20px/1.1 var(--ae-font-px,"AemeathPixel",monospace);color:#3a0f2a;background:#fff4fa;border:2px solid #ff69b7;box-shadow:2px 2px 0 #0d091b,0 0 10px rgba(255,105,183,.4);pointer-events:none;opacity:0;transition:opacity .15s steps(2);white-space:normal;text-align:center;z-index:2}
-#aemeath-pet .ae-pet-bubble::after{content:"";position:absolute;left:calc(50% - 4px);top:100%;width:8px;height:6px;background:#ff69b7;clip-path:polygon(0 0,100% 0,50% 100%)}
-#aemeath-pet .ae-pet-bubble[data-show]{opacity:1}
-#aemeath-pet[data-edge-left] .ae-pet-bubble{left:0;transform:none}
-#aemeath-pet[data-edge-right] .ae-pet-bubble{left:auto;right:0;transform:none}
+#aemeath-pet .ae-pet-bubble{position:absolute;bottom:calc(100% + 4px);left:50%;--bx:-50%;--by:5px;transform:translate(var(--bx),var(--by)) scale(.92);transform-origin:var(--tx,50%) 100%;
+  box-sizing:border-box;max-width:min(220px,calc(100vw - 24px));width:max-content;padding:6px 12px 7px;border-radius:14px;corner-shape:round;
+  font:600 13px/1.42 system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC",sans-serif;letter-spacing:.02em;color:#fff2fa;text-align:center;white-space:normal;
+  background:linear-gradient(160deg,rgba(60,38,96,.95),rgba(28,19,52,.96));
+  box-shadow:inset 0 0 0 1px rgba(var(--ae-pink-rgb,255,105,183),.5),inset 0 1px 0 rgba(255,255,255,.16),0 8px 22px -8px rgba(0,0,0,.72),0 0 18px -6px rgba(var(--ae-pink-rgb,255,105,183),.55);
+  pointer-events:none;opacity:0;transition:opacity .16s ease,transform .24s cubic-bezier(.2,.9,.25,1.25);z-index:2}
+#aemeath-pet .ae-pet-bubble::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(var(--ae-pink-rgb,255,105,183),.9),rgba(var(--ae-cyan-rgb,119,232,255),.85),transparent)}
+#aemeath-pet .ae-pet-bubble::after{content:"";position:absolute;left:var(--tx,50%);top:100%;width:9px;height:9px;margin:-5px 0 0 -4.5px;transform:rotate(45deg);z-index:-1;
+  background:rgb(29,20,54);box-shadow:inset -1px -1px 0 rgba(var(--ae-pink-rgb,255,105,183),.5)}
+#aemeath-pet .ae-pet-bubble[data-show]{opacity:1;transform:translate(var(--bx),0) scale(1)}
+#aemeath-pet[data-edge-left] .ae-pet-bubble{left:-2px;--bx:0px;--tx:calc(var(--pw,72px) / 2 + 2px)}
+#aemeath-pet[data-edge-right] .ae-pet-bubble{left:auto;right:-2px;--bx:0px;--tx:calc(100% - var(--pw,72px) / 2 - 2px)}
+#aemeath-pet[data-edge-top] .ae-pet-bubble{bottom:auto;top:calc(100% + 4px);--by:-5px;transform-origin:var(--tx,50%) 0}
+#aemeath-pet[data-edge-top] .ae-pet-bubble::after{top:auto;bottom:100%;margin:0 0 -5px -4.5px;box-shadow:inset 1px 1px 0 rgba(var(--ae-pink-rgb,255,105,183),.5)}
+html[style*="color-scheme: light"] #aemeath-pet .ae-pet-bubble{color:#4a1a3c;background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,239,249,.97));
+  box-shadow:inset 0 0 0 1px rgba(var(--ae-pink-rgb,255,105,183),.42),inset 0 1px 0 #fff,0 8px 20px -8px rgba(120,50,110,.32)}
+html[style*="color-scheme: light"] #aemeath-pet .ae-pet-bubble::after{background:rgb(255,240,249);box-shadow:inset -1px -1px 0 rgba(var(--ae-pink-rgb,255,105,183),.42)}
+html[style*="color-scheme: light"] #aemeath-pet[data-edge-top] .ae-pet-bubble::after{background:#fff;box-shadow:inset 1px 1px 0 rgba(var(--ae-pink-rgb,255,105,183),.42)}
 #aemeath-pet .ae-pet-zzz{position:absolute;right:4px;top:6px;font:20px var(--ae-font-px,monospace);color:#77e8ff;text-shadow:1px 1px 0 #0d091b;animation:ae-zzz 2s steps(4) infinite;pointer-events:none}
 #aemeath-pet .ae-pet-zzz:nth-of-type(2){animation-delay:1s;font-size:14px;right:14px;top:14px}
 @keyframes ae-zzz{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(8px,-14px);opacity:0}}
@@ -81,7 +95,7 @@ const CSS = `
 #aemeath-pet .ae-pet-orbit i:nth-child(2){animation-delay:-.4s}
 #aemeath-pet .ae-pet-orbit i:nth-child(3){animation-delay:-.8s}
 @keyframes ae-orbit{0%{transform:translate(0,-6px) translate(22px,0)}25%{transform:translate(0,-6px) translate(0,5px)}50%{transform:translate(0,-6px) translate(-22px,0)}75%{transform:translate(0,-6px) translate(0,-5px)}100%{transform:translate(0,-6px) translate(22px,0)}}
-@media (prefers-reduced-motion:reduce){#aemeath-pet .ae-pet-zzz,#aemeath-pet .ae-p,#aemeath-pet .ae-pet-orbit i,#aemeath-pet[data-fx] .ae-pet-body{animation:none}#aemeath-pet .ae-p{opacity:0}}
+@media (prefers-reduced-motion:reduce){#aemeath-pet .ae-pet-bubble{transition:opacity .12s linear}#aemeath-pet .ae-pet-zzz,#aemeath-pet .ae-p,#aemeath-pet .ae-pet-orbit i,#aemeath-pet[data-fx] .ae-pet-body{animation:none}#aemeath-pet .ae-p{opacity:0}}
 `;
 
 const IDLE_ACTS = [
@@ -138,15 +152,28 @@ class Pet {
     window.addEventListener('resize', this.onResize);
     const shouldPause = () => !this.el || this.el.hidden || document.hidden
       || (document.body.hasAttribute('data-ae-settings-open') && innerWidth <= 760 && !!document.documentElement.dataset.aeSetStyle);
+    // Walking and dragging need every frame. Otherwise the loop sleeps until the
+    // next sprite frame (or the 700 ms perch check) is due, so an idle pet does
+    // not keep the page producing frames at display rate.
     const loop = (t) => {
       this.raf = 0;
       if (shouldPause()) return;
       this.tick(t);
-      if (!shouldPause()) this.raf = requestAnimationFrame(loop);
+      if (shouldPause()) return;
+      if (this.walk || this.dragging) { this.raf = requestAnimationFrame(loop); return; }
+      const spec = ANIMS[this.lastAnim] || ANIMS.idle;
+      const due = Math.max(16, Math.min(1000 / spec.fps - (t - this.lastTick), 700));
+      this.idleT = setTimeout(() => { this.idleT = 0; if (!this.raf && !shouldPause()) this.raf = requestAnimationFrame(loop); }, due);
+    };
+    this.kick = () => {
+      if (this.idleT) { clearTimeout(this.idleT); this.idleT = 0; }
+      if (!this.raf && !shouldPause()) this.raf = requestAnimationFrame(loop);
     };
     this.syncLoop = () => {
-      if (shouldPause()) { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; } }
-      else if (!this.raf) { this.lastTick = 0; this.raf = requestAnimationFrame(loop); }
+      if (shouldPause()) {
+        if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+        if (this.idleT) { clearTimeout(this.idleT); this.idleT = 0; }
+      } else if (!this.raf && !this.idleT) { this.lastTick = 0; this.raf = requestAnimationFrame(loop); }
     };
     this.bodyMo = new MutationObserver(this.syncLoop);
     this.bodyMo.observe(document.body, { attributes: true, attributeFilter: ['data-ae-settings-open'] });
@@ -159,6 +186,8 @@ class Pet {
   unmount() {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
+    clearTimeout(this.idleT);
+    this.idleT = 0;
     clearTimeout(this.bubbleTimer);
     clearTimeout(this.fxTimer);
     window.removeEventListener('resize', this.onResize);
@@ -207,6 +236,7 @@ class Pet {
 
   place(x, y, save) {
     const { w, h } = this.size();
+    if (this._pw !== w) { this._pw = w; this.el.style.setProperty('--pw', w + 'px'); }
     const nx = Math.max(0, Math.min(innerWidth - w, x));
     const ny = Math.max(0, Math.min(innerHeight - h, y));
     const rx = Math.round(nx), ry = Math.round(ny);
@@ -216,6 +246,7 @@ class Pet {
       this.el.style.transform = `translate3d(${rx}px,${ry}px,0)`;
       this.el.toggleAttribute('data-edge-left', nx < 70);
       this.el.toggleAttribute('data-edge-right', nx > innerWidth - w - 70);
+      this.el.toggleAttribute('data-edge-top', ny < 64);
     }
     if (save) store.set({ petPos: { x: nx / innerWidth, y: ny / innerHeight } });
   }
@@ -286,6 +317,7 @@ class Pet {
 
   wake(fromTouch) {
     this.lastActivity = Date.now();
+    this.kick?.();
     if (!this.sleeping) return;
     this.sleeping = false;
     this.el.querySelectorAll('.ae-pet-zzz').forEach((z) => z.remove());
@@ -486,7 +518,7 @@ class Pet {
     const localOf = (e) => { const r = this.sprite.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const down = (e) => {
       if (e.button !== undefined && e.button !== 0) return;
-      el.setPointerCapture?.(e.pointerId);
+      try { el.setPointerCapture?.(e.pointerId); } catch { /* pointer already released (fast taps on some Android WebViews) */ }
       start = { px: e.clientX, py: e.clientY, x: this.x, y: this.y, local: localOf(e), woke: this.sleeping };
       moved = false; lastX = e.clientX;
       const head = start.local.y < this.size().h * 0.45;
@@ -515,7 +547,7 @@ class Pet {
         if (rub.turns >= 2) { e.preventDefault(); return; }
       }
       if (!moved && Math.hypot(dx, dy) < 6) return;
-      if (!moved) { moved = true; clearTimeout(pressTimer); this.opts.onDragStart?.(); this.dragging = true; el.setAttribute('data-dragging', ''); this.walk = null; this.say(pick(quotes.drag), 1200); }
+      if (!moved) { moved = true; clearTimeout(pressTimer); this.opts.onDragStart?.(); this.dragging = true; el.setAttribute('data-dragging', ''); this.walk = null; this.kick?.(); this.say(pick(quotes.drag), 1200); }
       this.dragDir = e.clientX - lastX < 0 ? -1 : (e.clientX - lastX > 0 ? 1 : this.dragDir || 1);
       lastX = e.clientX;
       this.place(start.x + dx, start.y + dy, false);

@@ -82,14 +82,26 @@ html[style*="color-scheme: light"] .ae-panel button.ae-sw.ae-sw::after{backgroun
 @media (min-width:760px){#aemeath-sheet{align-items:center}#aemeath-sheet .ae-sheet-card{border-bottom:2px solid #ff69b7}}
 `;
 
+// The panel can be mounted twice at once (settings section + floating sheet);
+// the shared stylesheet is reference-counted so closing one keeps the other styled.
+let styleRefs = 0;
 function ensureStyle() {
-  if (document.querySelector('style[data-plugin-css="dsh-aemeath-theme/panel.css"]')) return () => {};
-  const s = document.createElement('style');
-  s.dataset.plugin = 'dsh-aemeath-theme';
-  s.dataset.pluginCss = 'dsh-aemeath-theme/panel.css';
-  s.textContent = CSS;
-  document.head.appendChild(s);
-  return () => s.remove();
+  let s = document.querySelector('style[data-plugin-css="dsh-aemeath-theme/panel.css"]');
+  if (!s) {
+    s = document.createElement('style');
+    s.dataset.plugin = 'dsh-aemeath-theme';
+    s.dataset.pluginCss = 'dsh-aemeath-theme/panel.css';
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+  styleRefs++;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    styleRefs = Math.max(0, styleRefs - 1);
+    if (!styleRefs) s.remove();
+  };
 }
 
 function h(tag, attrs, ...kids) {
@@ -167,7 +179,7 @@ function mountPanel(host, ctx) {
 
     root.append(h('div', { class: 'ae-hero' },
       h('div', { class: 'ae-hero-pet', 'aria-hidden': 'true' }),
-      h('div', null, h('h3', null, '爱弥斯 · 星夜主题'), h('p', null, '像素小爱弥斯、星空背景、像素按键与可移动快捷键。所有改动即时生效。'))));
+      h('div', null, h('h3', null, '爱弥斯 · 星夜主题'), h('p', null, '像素小爱弥斯、星辉黄昏天空、星辉晶幕弹窗与可移动快捷键。所有改动即时生效。'))));
 
     root.append(sec('sparkle', '外观',
       sw('skin', '爱弥斯配色', '粉紫夜色 + 青色星芒，覆盖全局配色'),
@@ -308,7 +320,15 @@ function openSheet(ctx) {
   if (document.getElementById('aemeath-sheet')) return;
   const sheet = h('div', { id: 'aemeath-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': '爱弥斯主题设置' });
   const card = h('div', { class: 'ae-sheet-card' });
-  const close = () => { unmount(); sheet.remove(); document.removeEventListener('keydown', onKey); };
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    unmount();
+    sheet.remove();
+    document.removeEventListener('keydown', onKey);
+    if (openSheet.close === close) openSheet.close = null;
+  };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   card.append(h('div', { class: 'ae-sheet-top' }, h('span', null, '✦ 爱弥斯主题'),
     h('button', { type: 'button', 'aria-label': '关闭', onclick: close, html: ico('close', 20) })));
